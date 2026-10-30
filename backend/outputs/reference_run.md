@@ -57,3 +57,25 @@ Preserved response facts:
 
 Missing dates indicate no session records in that day in the source, not zero-demand
 observations synthesized by this audit.
+
+## Six-partition PySpark cluster smoke test
+
+The conversation included this RDD operation:
+
+```python
+rdd = spark.sparkContext.parallelize(range(1, 100001), 6)
+print("Sum:", rdd.sum())
+print("Partitions:", rdd.getNumPartitions())
+```
+
+Recorded **expected output**:
+
+```text
+Sum: 5000050000
+Partitions: 6
+```
+
+This value is the expected check from the setup instructions. It is not treated as
+a successful post-fix cluster execution log; the conversation also contains an
+earlier shell attempt that failed because Python code was entered at the Bash
+prompt, and earlier worker-version mismatch diagnostics.
