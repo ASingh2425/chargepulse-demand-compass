@@ -53,6 +53,17 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
+## Live ML API configuration
+
+The deployed server-side application reads these environment variables:
+
+- `PREDICTION_API_URL`: HTTPS base URL of the FastAPI service (for example, the Cloudflare Tunnel URL, with no `/health` or `/predict` suffix).
+- `PREDICTION_API_TOKEN`: Bearer token configured on the FastAPI host. Store this only in the hosting provider's server-side environment/secret settings. **Never put it in `.env`, a `VITE_*` variable, frontend code, or Git.**
+
+The app checks `GET /health` without authentication and sends `POST /predict` with `Authorization: Bearer <PREDICTION_API_TOKEN>`. Live inference timeout is 45 seconds to accommodate Spark startup/first-request latency. Keep the inference service and tunnel running while the web app is being used.
+
+For local development, set both variables in the local shell or in an untracked local secrets file. Do not commit secrets.
+
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
