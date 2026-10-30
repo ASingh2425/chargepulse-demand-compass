@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment } from "react";
-import { Activity, CheckCircle2, ChevronRight, Database, Server } from "lucide-react";
+import { CheckCircle2, ChevronRight, Database, Server } from "lucide-react";
 import { CLUSTER_NODES, INFRA_VERIFICATION, MODEL_PATH } from "@/lib/project-data";
 import { serviceStatusQuery } from "@/lib/queries";
 import { Caveat, PageHeader, Panel, StatusDot } from "@/components/status";
