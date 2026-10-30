@@ -1,0 +1,5 @@
+# FastAPI inference dependencies.
+# PySpark is supplied by the Spark 3.5.6 distribution configured via SPARK_HOME.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic>=2.0,<3.0
