@@ -10,9 +10,9 @@ export const DATASET = {
   periodEnd: "2020-02-29",
   hourStart: 14,
   hourEnd: 23,
-  // 366 days (leap year) x 10 hours = 3,660 possible slots; 3,212 observed ≈ 87.8%
-  possibleSlots: 366 * 10,
-  coveragePct: 87.8,
+  // 365 dates with at least one recorded session x 10 target hours = 3,650 slots; 3,212 observed, 438 unknown.
+  possibleSlots: 365 * 10,
+  coveragePct: 88,
 };
 
 export const MODEL_PATH = "hdfs:///user/anvesha2425/ev_charging/models/temporal_rf_best";
