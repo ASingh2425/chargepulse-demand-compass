@@ -102,3 +102,24 @@ Preserved response facts:
 
 Missing dates indicate no session records in the source, not zero-demand
 observations synthesized by this audit.
+
+## Historical HDFS cluster report (30 October 2026, 04:41)
+
+| Metric | Preserved value |
+|---|---:|
+| Configured capacity | 88.93 GB |
+| Present capacity | 43.24 GB |
+| DFS remaining | 43.17 GB |
+| DFS used | 77.02 MB |
+| Live DataNodes | 3 |
+| Dead DataNodes | 0 |
+| Missing blocks | 0 |
+| Corrupt replicas | 0 |
+| Under-replicated blocks | 2 |
+| Default replication factor | 2 |
+
+The saved model directory separately returned `HEALTHY`: three non-empty blocks
+were present, each with two live replicas. The two under-replicated blocks in the
+cluster-wide report were elsewhere in HDFS and were not in the model directory.
+This is a dated operator record, not a current status after the VirtualBox guests
+were shut down.
