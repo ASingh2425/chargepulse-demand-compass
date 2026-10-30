@@ -71,7 +71,7 @@ function DataExplorer() {
         <Stat label="Model-ready rows" value={DATASET_ANALYSIS.modelReadyRows.toLocaleString()} sub="Complete target + required lag inputs" />
       </div>
 
-      <Panel title="Date-hour observation coverage" subtitle={`${possible.toLocaleString()} possible slots · 366 calendar days × 10 selected hours`}>
+      <Panel title="Date-hour observation coverage" subtitle={`${possible.toLocaleString()} possible slots · 365 dates with recorded sessions × 10 selected hours`}>
         <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${observed} observed date-hour slots and ${missing} unobserved slots`}>
           <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
           <div className="h-full flex-1 bg-[repeating-linear-gradient(45deg,var(--muted),var(--muted)_4px,var(--border)_4px,var(--border)_8px)]" />
