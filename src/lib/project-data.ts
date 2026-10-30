@@ -10,8 +10,8 @@ export const DATASET = {
   periodEnd: "2020-02-29",
   hourStart: 14,
   hourEnd: 23,
-  // 366 days (leap year) x 10 hours = 3,660 possible slots; 3,212 observed ≈ 87.8%
-  possibleSlots: 366 * 10,
+  // 365 dates with at least one recorded session x 10 target hours = 3,650 slots; 3,212 observed, 438 unknown.
+  possibleSlots: 365 * 10,
   coveragePct: 88,
 };
 
@@ -61,7 +61,48 @@ export const FEATURE_IMPORTANCE = [
 ];
 
 export const CLUSTER_NODES = [
-  { host: "bda-master", role: "NameNode · ResourceManager · Inference host" },
+  { host: "bda-master", role: "NameNode · DataNode · ResourceManager · Inference host" },
   { host: "bda-worker", role: "DataNode · NodeManager" },
   { host: "bda-worker2", role: "DataNode · NodeManager" },
+];
+
+
+/**
+ * Operator-verified infrastructure snapshot from bda-master on 30 Oct 2026.
+ * This is deliberately separate from the live FastAPI /health check:
+ * the web app does not poll the NameNode or YARN ResourceManager.
+ */
+export const INFRA_VERIFICATION = {
+  checkedOn: "30 Oct 2026",
+  liveDataNodes: 3,
+  totalDataNodes: 3,
+  clusterMissingBlocks: 0,
+  clusterUnderReplicatedBlocks: 2,
+  modelFsckStatus: "HEALTHY",
+  modelDataBlocks: 3,
+  modelLiveReplicasPerBlock: 2,
+  modelMissingBlocks: 0,
+  modelCorruptBlocks: 0,
+  modelUnderReplicatedBlocks: 0,
+};
+
+export const DATASET_ANALYSIS = {
+  rawSessionsInSelectedPeriod: 29150,
+  daysWithObservedSessions: 365,
+  modelReadyRows: 2370,
+  developmentRows: 1950,
+  holdoutRows: 420,
+};
+
+export const OBSERVED_HOURLY_PROFILE = [
+  { hour: 14, meanSessions: 18.858 },
+  { hour: 15, meanSessions: 11.000 },
+  { hour: 16, meanSessions: 8.054 },
+  { hour: 17, meanSessions: 6.145 },
+  { hour: 18, meanSessions: 4.781 },
+  { hour: 19, meanSessions: 4.560 },
+  { hour: 20, meanSessions: 4.220 },
+  { hour: 21, meanSessions: 4.070 },
+  { hour: 22, meanSessions: 3.935 },
+  { hour: 23, meanSessions: 3.880 },
 ];

@@ -91,7 +91,7 @@ function TopBar() {
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <Pill><StatusDot tone="muted" /> Hadoop cluster: configured · not verified</Pill>
+        <Pill><StatusDot tone="success" /> HDFS last check: 3/3 DataNodes · 30 Oct</Pill>
         <Pill><StatusDot tone={ml.tone} pulse={ml.tone === "success"} /> ML service: {ml.label}</Pill>
         <span className="rounded border border-warning/40 bg-warning/10 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-warning">
           Academic prototype
