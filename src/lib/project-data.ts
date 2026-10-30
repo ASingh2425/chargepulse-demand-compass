@@ -61,7 +61,7 @@ export const FEATURE_IMPORTANCE = [
 ];
 
 export const CLUSTER_NODES = [
-  { host: "bda-master", role: "NameNode · ResourceManager · Inference host" },
+  { host: "bda-master", role: "NameNode · DataNode · ResourceManager · Inference host" },
   { host: "bda-worker", role: "DataNode · NodeManager" },
   { host: "bda-worker2", role: "DataNode · NodeManager" },
 ];
