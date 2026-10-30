@@ -6,7 +6,7 @@ TECHNICAL STACK
 - React + TypeScript, Tailwind CSS, shadcn/ui, responsive desktop-first UI.
 - Use Lovable's supported Supabase backend for persistence if available.
 - Create a clean API service layer so the UI does not call databases or external APIs directly.
-- The trained ML model is a PySpark MLlib RandomForestRegressor saved in the user's Hadoop HDFS cluster at hdfs:///user/anvesha2425/ev_charging/models/temporal_rf_best. Do NOT claim the cloud app can directly read HDFS. Design an integration contract for a separately hosted Python FastAPI inference service on the Hadoop master node, configured with VITE_PREDICTION_API_URL or a server-side secret. Endpoint POST /predict accepts {date:"YYYY-MM-DD", hour:14..23, day_of_week:1..7, month:1..12, day_of_month:1..31, is_weekend:0|1, lag_1:number, lag_7:number, lag_14:number, rolling_mean_7:number}; response {prediction:number, model_name:string, model_version:string, inference_ms?:number}. Add a /health check. The backend must send requests to this API only when configured. Never fabricate real model predictions.
+- The trained ML model is a PySpark MLlib RandomForestRegressor saved in the user's Hadoop HDFS cluster at hdfs:///user/anvesha2425/ev_charging/models/temporal_rf_best. Do NOT claim the cloud app can directly read HDFS. Design an integration contract for a separately hosted Python FastAPI inference service on the Hadoop master node, configured with VITE_PREDICTION_API_URL or a server-side secret. Endpoint POST /predict accepts {date:"YYYY-MM-DD", hour:14..23, lag_1:number, lag_7:number, lag_14:number, rolling_mean_7:number}; the inference service derives weekday, month, day-of-month, weekend, and cyclical features from date/hour. The frontend may also send calendar metadata. Response: {prediction:number, model_name:string, model_version:string, inference_ms?:number}. Add a /health check. The backend must send requests to this API only when configured. Never fabricate real model predictions.
 - If the prediction service is not configured or unreachable, show a clear "ML service not connected" state with instructions, and provide an explicitly labeled DEMO MODE using a deterministic illustrative estimate, never present demo estimates as real model output. Prefer disable prediction or demo mode toggle clearly marked.
 - Persist prediction request/result history with timestamp, input parameters, prediction, model name, mode (live/demo), status if Supabase is available. Provide a graceful local in-memory fallback only if database not configured.
 - Include API integration documentation in the project README or a visible "System Architecture / Integration" page.
@@ -78,3 +78,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Python / Spark backend
+
+The Spark MLlib training pipeline, FastAPI inference service, date-coverage audit,
+cluster smoke test, run commands, and preserved reference outputs are documented
+in [backend/README.md](backend/README.md). Python source files live under
+`backend/spark/` and `backend/api/`.
