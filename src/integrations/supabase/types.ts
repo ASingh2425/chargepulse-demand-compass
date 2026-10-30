@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      prediction_history: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          id: string
+          inference_ms: number | null
+          input_date: string
+          input_hour: number
+          inputs: Json
+          mode: string
+          model_name: string | null
+          model_version: string | null
+          prediction: number | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          inference_ms?: number | null
+          input_date: string
+          input_hour: number
+          inputs: Json
+          mode: string
+          model_name?: string | null
+          model_version?: string | null
+          prediction?: number | null
+          status: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          inference_ms?: number | null
+          input_date?: string
+          input_hour?: number
+          inputs?: Json
+          mode?: string
+          model_name?: string | null
+          model_version?: string | null
+          prediction?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
