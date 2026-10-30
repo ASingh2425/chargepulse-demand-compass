@@ -94,7 +94,7 @@ export const runPrediction = createServerFn({ method: "POST" })
           authorization: `Bearer ${apiToken}`,
         },
         body: JSON.stringify(inputs),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(45000),
       });
       if (!res.ok) throw new Error(`Inference service returned HTTP ${res.status}`);
       const parsed = predictionResponseSchema.safeParse(await res.json());
