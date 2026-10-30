@@ -53,6 +53,10 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
+## Overview historical demand chart
+
+The Overview chart uses the observed hour-of-day means calculated from the 3,212-row Spark hourly target table for hours 14:00–23:00. It is an aggregate profile with ten hour buckets, not a reconstructed 3,212-point daily time series. Missing date-hour slots are excluded rather than filled with zero. The underlying observed hourly table remains in HDFS at `/user/anvesha2425/ev_charging/final_hourly`.
+
 ## Live ML API configuration
 
 The deployed server-side application reads these environment variables:
