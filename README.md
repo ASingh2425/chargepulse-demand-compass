@@ -80,9 +80,11 @@ npm run dev
 ```
 
 
+
 ## Python / Spark backend
 
-The Spark MLlib training pipeline, FastAPI inference service, date-coverage audit,
-cluster smoke test, run commands, and preserved reference outputs are documented
-in [backend/README.md](backend/README.md). Python source files live under
-`backend/spark/` and `backend/api/`.
+The backend source, reproducible `output.csv` ingestion/preprocessing script,
+Spark-on-YARN HDFS read-back demo, SparkPi launcher, model-training pipeline,
+coverage audit, and FastAPI inference service are documented in
+[backend/README.md](backend/README.md). The raw dataset and saved HDFS model are
+not committed to GitHub.
