@@ -21,7 +21,8 @@ export type HistoryRow = {
 const memoryHistory: HistoryRow[] = [];
 
 function serviceUrl(): string | null {
-  const url = process.env["PREDICTION_API_URL"] || (import.meta.env["VITE_PREDICTION_API_URL"] as string | undefined);
+  // Server-only configuration. Never expose the inference URL or token via VITE_* variables.
+  const url = process.env["PREDICTION_API_URL"];
   return url ? url.replace(/\/+$/, "") : null;
 }
 
@@ -81,10 +82,17 @@ export const runPrediction = createServerFn({ method: "POST" })
       return persist({ ...base, prediction: null, model_name: null, model_version: null, status: "unavailable", error_message: "Prediction service is not configured", inference_ms: null });
     }
     try {
+      const apiToken = process.env["PREDICTION_API_TOKEN"];
+      if (!apiToken) {
+        throw new Error("PREDICTION_API_TOKEN is not configured on the server");
+      }
       const t0 = Date.now();
       const res = await fetch(`${url}/predict`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${apiToken}`,
+        },
         body: JSON.stringify(inputs),
         signal: AbortSignal.timeout(15000),
       });
